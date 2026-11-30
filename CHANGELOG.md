@@ -13,6 +13,16 @@ tagged `php/vX.Y.Z`.
 
 ## [Unreleased]
 
+### Added
+
+- **Release publishes the stub package**: a `publish-stubs` job in
+  `.github/workflows/release.yml` splits `bindings/php/stubs/` with
+  `git subtree` and pushes the split to `libsnobol4/snobol-stubs` with the
+  release tag, so Packagist serves the stub package at the same version as the
+  extension. It authenticates with the `STUBS_REPO_TOKEN` secret, scoped to the
+  stub repository only, and the manual fallback is documented in
+  `CONTRIBUTING.md`.
+
 ### Fixed
 
 - **pkg-config and CMake package versions follow the project version**:

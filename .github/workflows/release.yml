@@ -365,3 +365,39 @@ jobs:
         run: |
           gh release upload "$TAG" \
             "libsnobol4-${TAG}-src.zip"
+
+  # Publish the IDE/static-analysis stubs as libsnobol4/snobol-stubs.
+  # The split keeps bindings/php/stubs/ as the single source of truth and
+  # gives Packagist the root-level composer.json it requires. Tag naming
+  # matches the project version (plain vX.Y.Z), so the stub version a
+  # project pins is the extension version it runs. The token is a
+  # fine-grained PAT with contents:write on the stub repository only.
+  publish-stubs:
+    name: Publish stub package
+    needs: [create-draft-release]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - name: Split the stub tree
+        run: |
+          git branch -D stubs-release 2>/dev/null || true
+          git subtree split --prefix=bindings/php/stubs -b stubs-release
+      - name: Push the split to the stub repository
+        env:
+          STUBS_REPO_TOKEN: ${{ secrets.STUBS_REPO_TOKEN }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          if [ -z "$STUBS_REPO_TOKEN" ]; then
+            echo "::error::STUBS_REPO_TOKEN is not configured; the stub package was not published"
+            exit 1
+          fi
+          # The credential helper keeps the token out of the command line and
+          # the log; the helper reads it from the environment at auth time.
+          # shellcheck disable=SC2016
+          git config credential.helper '!f() { echo username=x-access-token; echo "password=$STUBS_REPO_TOKEN"; }; f'
+          git push https://github.com/libsnobol4/snobol-stubs.git \
+            "stubs-release:refs/heads/main" \
+            "stubs-release:refs/tags/${TAG}"

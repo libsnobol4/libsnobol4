@@ -337,6 +337,24 @@ is always cut from the same commit (see "Creating a Release").
    (cherry-picked hotfixes are commits, not PRs, so auto-generated notes
    would be empty).
 
+### Publishing the stub package
+
+The release workflow publishes `libsnobol4/snobol-stubs` from
+`bindings/php/stubs/` with `git subtree`, so the stub files are never copied
+or maintained twice. If `STUBS_REPO_TOKEN` is unavailable, run the same two
+commands by hand from a clean checkout of the release tag:
+
+```bash
+git subtree split --prefix=bindings/php/stubs -b stubs-release
+git push git@github.com:libsnobol4/snobol-stubs.git \
+  "stubs-release:refs/heads/main" \
+  "stubs-release:refs/tags/v1.0.2"
+```
+
+The stub tag is the plain project version (`vX.Y.Z`), so the stub package a
+project pins matches the extension version it runs. Packagist picks the tag
+up through the stub repository's webhook.
+
 ### Branching Model
 
 - **`main` is the trunk.** All OpenSpec changes merge directly to `main`;
