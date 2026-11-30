@@ -15,6 +15,12 @@ tagged `php/vX.Y.Z`.
 
 ### Fixed
 
+- **Coverage uploads authenticate after the repository transfer**:
+  `coverage.yml` passes `token: ${{ secrets.CODECOV_TOKEN }}` to both
+  `codecov/codecov-action@v7` steps. Uploads from the protected `main` branch
+  are refused without a token (`Token required because branch is protected`),
+  and the action does not read repository secrets implicitly, so the secret on
+  its own never reached the uploader.
 - **Template operands are range-checked instead of silently narrowed**:
   `compile_template_to_bytecode` parsed `$vN`, `${vN…}` and the
   capture-derived table key `$TABLE[$vN]` into a `uint8_t`, so `${v300}`

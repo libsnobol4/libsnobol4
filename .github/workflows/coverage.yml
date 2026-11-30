@@ -48,6 +48,7 @@ jobs:
         with:
           files: coverage-filtered.info
           flags: c-core
+          token: ${{ secrets.CODECOV_TOKEN }}
           disable_search: true
           fail_ci_if_error: true
 
@@ -139,5 +140,6 @@ jobs:
         with:
           files: php-ext-filtered.info
           flags: php-binding
+          token: ${{ secrets.CODECOV_TOKEN }}
           disable_search: true
           fail_ci_if_error: true
