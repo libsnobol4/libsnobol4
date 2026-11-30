@@ -1,0 +1,20 @@
+{
+  "name": "libsnobol4/snobol-stubs",
+  "description": "IDE and static-analysis stubs for the libsnobol4 PHP extension (ext-snobol)",
+  "type": "library",
+  "license": "Apache-2.0",
+  "keywords": [
+    "snobol",
+    "stubs",
+    "ide",
+    "static-analysis"
+  ],
+  "autoload": {
+    "psr-4": {
+      "Snobol\\": ""
+    },
+    "files": [
+      "functions.php"
+    ]
+  }
+}

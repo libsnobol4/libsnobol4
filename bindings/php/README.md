@@ -82,6 +82,26 @@ To declare it in a project's `composer.json`:
 then `pie install` inside the project directory resolves and installs any
 missing extensions.
 
+### IDE and static-analysis stubs
+
+The extension registers its PHP API from C, so an editor or a static-analysis
+run that does not load `snobol.so` sees no `Snobol\*` classes and no
+`snobol_text_*` functions. Install the stub package as a dev dependency to
+fill that gap:
+
+```bash
+composer require --dev libsnobol4/snobol-stubs:^1.1
+```
+
+Pin the constraint to the extension's major.minor: the stub version tracks the
+project version, so stubs `1.1.x` describe the extension at `1.1`.
+
+The package declares classes and functions only. It contains no implementation
+and requires nothing, and a stubbed call made without `ext-snobol` throws an
+`Error` that names the extension and the `pie install` command instead of
+returning a fabricated value. Production installs do not need it:
+`pie install libsnobol4/snobol` remains the runtime path.
+
 ### Testing the PIE install path in DDEV
 
 The DDEV web image includes the PIE CLI (`.ddev/web-build/Dockerfile`), so you

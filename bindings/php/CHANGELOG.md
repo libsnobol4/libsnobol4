@@ -24,6 +24,15 @@ core versions correspond 1:1.
   directory that holds `config.m4` / `config.w32` and prefers the release
   binary over the source archive. `ComposerManifestTest` fails when the
   section or any of its values drifts.
+- **`libsnobol4/snobol-stubs` Composer package.** The IDE and static-analysis
+  stubs under `bindings/php/stubs/` now carry their own manifest
+  (`stubs/composer.json`, `type: library`, no `require`) and are published as
+  `libsnobol4/snobol-stubs` from the split subtree, so a project can add them
+  with `composer require --dev` while the extension itself stays PIE-only.
+  `StubParityTest` reflects the extension's surface in-process and every stub
+  file in its own `php -n` subprocess, and fails naming the symbol when a
+  class, method, parameter type, optionality, static-ness or interface
+  diverges.
 
 ### Fixed
 
