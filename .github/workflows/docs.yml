@@ -55,6 +55,6 @@ jobs:
         run: |
           echo "::warning::GitHub Pages deploy failed. This usually means the" \
             "Pages site has not been enabled in the repository settings." \
-            "Enable it at: https://github.com/JPetsis/libsnobol4/settings/pages" \
+            "Enable it at: https://github.com/libsnobol4/libsnobol4/settings/pages" \
             "(Source: GitHub Actions). The build artifact was still produced" \
             "and uploaded successfully."

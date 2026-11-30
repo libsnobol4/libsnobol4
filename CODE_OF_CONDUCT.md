@@ -61,7 +61,7 @@ representative at an online or offline event.
 Instances of abusive, harassing, or otherwise unacceptable behavior may be
 reported to the community leaders responsible for enforcement by opening a
 private GitHub Security Advisory at
-<https://github.com/JPetsis/libsnobol4/security/advisories/new> or by
+<https://github.com/libsnobol4/libsnobol4/security/advisories/new> or by
 contacting a maintainer privately. All complaints will be reviewed and
 investigated promptly and fairly.
 

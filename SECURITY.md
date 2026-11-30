@@ -23,7 +23,7 @@ issues, discussions, or pull requests.**
 Instead, use one of the following private channels:
 
 - **GitHub Security Advisories** (preferred): open a private report at
-  <https://github.com/JPetsis/libsnobol4/security/advisories/new>.
+  <https://github.com/libsnobol4/libsnobol4/security/advisories/new>.
 - If you cannot use GitHub Security Advisories, open a minimal public issue
   asking a maintainer to contact you privately — **do not include any
   vulnerability details** in that issue.

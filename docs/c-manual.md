@@ -90,7 +90,7 @@ Options:
 ### Homebrew (macOS)
 
 ```bash
-brew install JPetsis/homebrew-tap/libsnobol4
+brew install libsnobol4/tap/libsnobol4
 ```
 
 ### Linking
