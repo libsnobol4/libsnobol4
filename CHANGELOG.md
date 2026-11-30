@@ -13,6 +13,8 @@ tagged `php/vX.Y.Z`.
 
 ## [Unreleased]
 
+## [1.2.0] - 2026-11-30
+
 ### Added
 
 - **Release publishes the stub package**: a `publish-stubs` job in

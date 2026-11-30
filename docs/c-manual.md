@@ -1,6 +1,6 @@
 # libsnobol4 C/C++ Manual
 
-> **Version:** 1.1.1 · **API:** 0x010101 · **ABI:** 1
+> **Version:** 1.2.0 · **API:** 0x010200 · **ABI:** 1
 
 ---
 

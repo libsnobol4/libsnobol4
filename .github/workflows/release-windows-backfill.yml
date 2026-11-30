@@ -9,7 +9,7 @@ on:
       tag:
         description: Existing release tag to backfill Windows PIE assets for
         required: true
-        default: v1.1.1
+        default: v1.2.0
 
 permissions:
   contents: write

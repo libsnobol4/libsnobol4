@@ -111,7 +111,7 @@ can exercise the real end-to-end install flow without leaving the container:
 # Verify PIE targets the container's PHP
 ddev exec pie show -v
 
-# After a v1.1.1 release exists on Packagist/GitHub:
+# After a v1.2.0 release exists on Packagist/GitHub:
 ddev exec pie install libsnobol4/snobol
 ```
 
@@ -518,11 +518,11 @@ returns `FAILURE`. You can query the version from PHP:
 ```php
 $v = snobol_get_api_version();
 $major = ($v >> 16) & 0xFF;  // 1
-$minor = ($v >> 8) & 0xFF;   // 1
-$patch = $v & 0xFF;          // 1
+$minor = ($v >> 8) & 0xFF;   // 2
+$patch = $v & 0xFF;          // 0
 ```
 
-For v1.1.1 this returns `0x00010101` (65793 in decimal).
+For v1.2.0 this returns `0x00010200` (66048 in decimal).
 
 ## Running Tests
 

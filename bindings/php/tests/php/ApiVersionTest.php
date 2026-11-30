@@ -33,17 +33,17 @@ class ApiVersionTest extends TestCase
         $this->assertSame(1, $major, 'Major version component must be 1');
     }
 
-    public function testMinorVersionIsOne(): void
+    public function testMinorVersionIsTwo(): void
     {
         $v = snobol_get_api_version();
         $minor = ($v >> 8) & 0xFF;
-        $this->assertSame(1, $minor, 'Minor version component must be 1 (v1.1.1)');
+        $this->assertSame(2, $minor, 'Minor version component must be 2 (v1.2.0)');
     }
 
-    public function testEncodingMatchesV111(): void
+    public function testEncodingMatchesCurrentVersion(): void
     {
-        // v1.1.1 encodes as (1 << 16) | (1 << 8) | 1 = 0x00010101
-        $expected = (1 << 16) | (1 << 8) | 1;
+        // v1.2.0 encodes as (1 << 16) | (2 << 8) | 0 = 0x00010200
+        $expected = (1 << 16) | (2 << 8) | 0;
         $this->assertSame($expected, snobol_get_api_version());
     }
 

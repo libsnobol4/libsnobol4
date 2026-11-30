@@ -15,6 +15,8 @@ core versions correspond 1:1.
 
 ## [Unreleased]
 
+## [1.2.0] - 2026-11-30
+
 ### Added
 
 - **PIE manifest metadata.** `bindings/php/composer.json` now declares the

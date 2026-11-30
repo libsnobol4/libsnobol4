@@ -18,9 +18,9 @@ void test_api_version_suite(void) {
 
   uint32_t ver = snobol_get_api_version();
 
-  /* For v1.1.1: (1 << 16) | (1 << 8) | 1 == 0x00010101 */
-  test_assert(ver == 0x00010101U,
-              "snobol_get_api_version() == 0x00010101u (v1.1.1)");
+  /* For v1.2.0: (1 << 16) | (2 << 8) | 0 == 0x00010200 */
+  test_assert(ver == 0x00010200U,
+              "snobol_get_api_version() == 0x00010200u (v1.2.0)");
 
   /* Major version extraction */
   uint32_t major = ver >> 16;
