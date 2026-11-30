@@ -90,11 +90,11 @@ run that does not load `snobol.so` sees no `Snobol\*` classes and no
 fill that gap:
 
 ```bash
-composer require --dev libsnobol4/snobol-stubs:^1.1
+composer require --dev libsnobol4/snobol-stubs:^1.2
 ```
 
 Pin the constraint to the extension's major.minor: the stub version tracks the
-project version, so stubs `1.1.x` describe the extension at `1.1`.
+project version, so stubs `1.2.x` describe the extension at `1.2`.
 
 The package declares classes and functions only. It contains no implementation
 and requires nothing, and a stubbed call made without `ext-snobol` throws an
