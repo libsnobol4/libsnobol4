@@ -15,6 +15,16 @@ core versions correspond 1:1.
 
 ## [Unreleased]
 
+### Added
+
+- **PIE manifest metadata.** `bindings/php/composer.json` now declares the
+  `php-ext` section with `extension-name: "snobol"`, `build-path:
+  "bindings/php"` and `download-url-method: ["pre-packaged-binary",
+  "composer-default"]`, so `pie install libsnobol4/snobol` builds from the
+  directory that holds `config.m4` / `config.w32` and prefers the release
+  binary over the source archive. `ComposerManifestTest` fails when the
+  section or any of its values drifts.
+
 ### Fixed
 
 - **`Pattern::subst()` rejects out-of-range template operands.** A template

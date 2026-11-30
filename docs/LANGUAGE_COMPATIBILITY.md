@@ -32,7 +32,7 @@ The engine now supports full SNOBOL language compatibility including:
 | Helper API: `PatternHelper::formattedSubst()` | ✅ Complete | Formatted template helper                         |
 | Helper API: `DynamicPatternCache`             | ✅ Complete | Truthful runtime-backed cache interface           |
 | Compatibility fixtures                        | ✅ Complete | Use runtime-backed semantics (no fallback)        |
-| Test coverage                                 | ✅ Complete | 632 PHP tests, 74745 C assertions (custom runner) |
+| Test coverage                                 | ✅ Complete | 638 PHP tests, 74745 C assertions (custom runner) |
 
 ### ⚠️ Known Limitations
 
@@ -405,7 +405,7 @@ All runtime objects (tables, dynamic patterns) use reference counting:
 | Suite         | Tests                                          | Status  |
 |---------------|------------------------------------------------|---------|
 | C Tests       | 410 cases / 74,367 assertions                  | ✅ Pass |
-| PHP Tests     | 617                                            | ✅ Pass |
+| PHP Tests     | 638                                            | ✅ Pass |
 | Compatibility | 40                                             | ✅ Pass |
 
 The C numbers are produced by the custom runner (`make test`). The PHP and

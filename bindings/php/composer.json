@@ -2,6 +2,14 @@
   "name": "libsnobol4/snobol",
   "description": "SNOBOL4 pattern matching for PHP",
   "type": "php-ext",
+  "php-ext": {
+    "extension-name": "snobol",
+    "build-path": "bindings/php",
+    "download-url-method": [
+      "pre-packaged-binary",
+      "composer-default"
+    ]
+  },
   "keywords": [
     "snobol",
     "pattern-matching",
