@@ -15,6 +15,15 @@ tagged `php/vX.Y.Z`.
 
 ### Fixed
 
+- **pkg-config and CMake package versions follow the project version**:
+  `core/CMakeLists.txt` declared its own `project(... VERSION 1.0.2)`, so the
+  generated `libsnobol4.pc` reported `Version: 1.0.2` (and
+  `libsnobol4ConfigVersion.cmake` reported the same) while the headers and the
+  library were 1.1.1. Both subprojects now take `PROJECT_VERSION` from the
+  root `project(libsnobol4 VERSION …)` declaration, so the pkg-config file,
+  the CMake package config and the version header share one source, and a
+  standalone core configure fails with an explicit message instead of
+  quietly stamping an old version.
 - **Coverage uploads authenticate after the repository transfer**:
   `coverage.yml` passes `token: ${{ secrets.CODECOV_TOKEN }}` to both
   `codecov/codecov-action@v7` steps. Uploads from the protected `main` branch

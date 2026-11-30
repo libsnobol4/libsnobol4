@@ -492,6 +492,17 @@ See `bench/` directory for benchmark scripts and `bench/results_builtin.json` fo
 | **Build from source** | `cmake -B build && cmake --build build && cmake --install build` | Full control, all platforms              |
 | **Homebrew (macOS)**  | `brew install libsnobol4/tap/libsnobol4`                         | Builds from source via CMake (no bottles yet) |
 
+Existing installs from the retired `jpetsis/tap` tap need one extra step:
+Homebrew keys a formula by its tap, so `jpetsis/tap/libsnobol4` is a separate
+formula from `libsnobol4/tap/libsnobol4`, and the two conflict on linked files.
+Remove the old install before switching:
+
+```bash
+brew uninstall libsnobol4
+brew untap jpetsis/tap   # skip if the old tap is already gone
+brew install libsnobol4/tap/libsnobol4
+```
+
 ### PHP Extension
 
 | Channel               | Command                         | Notes                                                             |

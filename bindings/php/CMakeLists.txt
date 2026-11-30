@@ -3,7 +3,13 @@ cmake_minimum_required(VERSION 3.16)
 # PHP binding for libsnobol4
 # Requires PHP 8.3+ development headers
 
-project(libsnobol4_php VERSION 0.7.0 LANGUAGES C)
+# The project version comes from the top-level project() declaration.
+if(NOT SNOBOL4_VERSION_STRING)
+    message(FATAL_ERROR
+        "libsnobol4_php must be configured from the top-level CMakeLists.txt: "
+        "the project version comes from the root project() declaration")
+endif()
+project(libsnobol4_php VERSION ${SNOBOL4_VERSION_STRING} LANGUAGES C)
 
 # Find php-config executable
 find_program(PHP_CONFIG php-config

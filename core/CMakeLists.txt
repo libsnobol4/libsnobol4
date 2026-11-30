@@ -3,7 +3,16 @@ cmake_minimum_required(VERSION 3.16)
 # Core libsnobol4 C library
 # This builds the language-agnostic C pattern matching engine
 
-project(libsnobol4_core VERSION 1.0.2 LANGUAGES C)
+# The version is owned by the top-level project() declaration and reaches this
+# directory through the SNOBOL4_VERSION_* cache variables.  Deriving
+# PROJECT_VERSION from it keeps the pkg-config file and the CMake package
+# config version in lockstep with the headers instead of drifting.
+if(NOT SNOBOL4_VERSION_STRING)
+    message(FATAL_ERROR
+        "libsnobol4_core must be configured from the top-level CMakeLists.txt: "
+        "the project version comes from the root project() declaration")
+endif()
+project(libsnobol4_core VERSION ${SNOBOL4_VERSION_STRING} LANGUAGES C)
 
 # Core source files
 set(_core_sources
